@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp - Enregistrement</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #128c7e;
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .logo p {
+            color: #4a5568;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .phone-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        select {
+            flex: 0 0 100px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        input[type="tel"] {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="tel"]:focus {
+            outline: none;
+            border-color: #128c7e;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #128c7e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #075e54;
+        }
+
+        .info-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #718096;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>WhatsApp</h1>
+            <p>Enregistrez votre numéro de téléphone</p>
+        </div>
+        
+        <form id="phoneForm">
+            <div class="input-group">
+                <label for="country">Pays</label>
+                <select id="country" name="country" required>
+                    <option value="">Sélectionner</option>
+                    <!-- Pays Africains -->
+                    <optgroup label=" ">
+                        <option value="+221">🇸🇳 Sénégal (+221)</option>
+                        <option value="+225">🇨🇮 Côte d'Ivoire (+225)</option>
+                        <option value="+226">🇧🇫 Burkina Faso (+226)</option>
+                        <option value="+227">🇳🇪 Niger (+227)</option>
+                        <option value="+228">🇹🇬 Togo (+228)</option>
+                        <option value="+229">🇧🇯 Bénin (+229)</option>
+                        <option value="+241">🇬🇦 Gabon (+241)</option>
+                        <option value="+242">🇨🇬 Congo (+242)</option>
+                        <option value="+243">🇨🇩 RDC (+243)</option>
+                        <option value="+212">🇲🇦 Maroc (+212)</option>
+                        <option value="+213">🇩🇿 Algérie (+213)</option>
+                        <option value="+216">🇹🇳 Tunisie (+216)</option>
+                        <option value="+20">🇪🇬 Egypte (+20)</option>
+                        <option value="+233">🇬🇭 Ghana (+233)</option>
+                        <option value="+234">🇳🇬 Nigeria (+234)</option>
+                        <option value="+237">🇨🇲 Cameroun (+237)</option>
+                        <option value="+254">🇰🇪 Kenya (+254)</option>
+                        <option value="+27">🇿🇦 Afrique du Sud (+27)</option>
+                    </optgroup>
+                    <!-- Pays Européens -->
+                    <optgroup label=" ">
+                        <option value="+33">🇫🇷 France (+33)</option>
+                        <option value="+32">🇧🇪 Belgique (+32)</option>
+                        <option value="+41">🇨🇭 Suisse (+41)</option>
+                        <option value="+49">🇩🇪 Allemagne (+49)</option>
+                        <option value="+44">🇬🇧 Royaume-Uni (+44)</option>
+                        <option value="+34">🇪🇸 Espagne (+34)</option>
+                        <option value="+39">🇮🇹 Italie (+39)</option>
+                        <option value="+31">🇳🇱 Pays-Bas (+31)</option>
+                        <option value="+46">🇸🇪 Suède (+46)</option>
+                        <option value="+47">🇳🇴 Norvège (+47)</option>
+                        <option value="+45">🇩🇰 Danemark (+45)</option>
+                        <option value="+358">🇫🇮 Finlande (+358)</option>
+                        <option value="+43">🇦🇹 Autriche (+43)</option>
+                        <option value="+352">🇱🇺 Luxembourg (+352)</option>
+                        <option value="+353">🇮🇪 Irlande (+353)</option>
+                        <option value="+351">🇵🇹 Portugal (+351)</option>
+                        <option value="+30">🇬🇷 Grèce (+30)</option>
+                        <option value="+48">🇵🇱 Pologne (+48)</option>
+                    </optgroup>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="phone">Numéro de téléphone</label>
+                <div class="phone-input">
+                    <input type="tel" id="phone" name="phone" placeholder="70 123 45 67" required>
+                </div>
+            </div>
+            
+            <button type="submit">Suivant</button>
+        </form>
+        
+        <p class="info-text">
+            Vous devez avoir au moins 16 ans pour vous inscrire<br>
+            Nous enverrons un SMS pour confirmer votre numéro
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('phoneForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const country = document.getElementById('country').value;
+            const phone = document.getElementById('phone').value;
+            
+            // Afficher dans le terminal
+            console.log('=== ENREGISTREMENT NUMÉRO ===');
+            console.log('Pays:', country);
+            console.log('Numéro:', phone);
+            console.log('Numéro complet:', country + phone);
+            console.log('============================');
+            
+            // Rediriger vers la page de vérification
+            localStorage.setItem('phoneNumber', country + phone);
+            window.location.href = 'verification.html';
+        });
+    </script>
+</body>
+</html>
